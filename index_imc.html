@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Iniciar Sesión - Sistema IMC</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0c3b6c 0%, #1a7bc9 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .login-box {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 400px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .login-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #0c3b6c 0%, #2ecc71 100%);
+        }
+        
+        h2 {
+            color: #0c3b6c;
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 28px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: #2ecc71;
+            border-radius: 2px;
+        }
+        
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        label {
+            color: #0c3b6c;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 15px;
+        }
+        
+        input[type="text"], input[type="password"] {
+            padding: 12px 15px;
+            border: 2px solid #c8e0f0;
+            border-radius: 6px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            background-color: #f0f8ff;
+            margin-bottom: 20px;
+        }
+        
+        input[type="text"]:focus, input[type="password"]:focus {
+            outline: none;
+            border-color: #0c3b6c;
+            box-shadow: 0 0 0 3px rgba(12, 59, 108, 0.2);
+            background-color: white;
+        }
+        
+        input[type="submit"] {
+            background: linear-gradient(to right, #0c3b6c, #1a7bc9);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(12, 59, 108, 0.3);
+        }
+        
+        input[type="submit"]:hover {
+            background: linear-gradient(to right, #2ecc71, #27ae60);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(46, 204, 113, 0.4);
+        }
+        
+        p {
+            text-align: center;
+            margin-top: 20px;
+            color: #5a6c8d;
+            font-size: 15px;
+        }
+        
+        a {
+            color: #0c3b6c;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        
+        a:hover {
+            color: #2ecc71;
+            text-decoration: underline;
+        }
+        
+        .required::after {
+            content: ' *';
+            color: #2ecc71;
+        }
+        
+        .imc-icon {
+            text-align: center;
+            font-size: 40px;
+            margin-bottom: 15px;
+            color: #0c3b6c;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <div class="imc-icon">⚕️</div>
+        <h2>Sistema de IMC</h2>
+        <form action="login_imc.php" method="POST">
+            <label class="required">Usuario:</label>
+            <input type="text" name="usuario" required>
+
+            <label class="required">Contraseña:</label>
+            <input type="password" name="contrasena" required>
+
+            <input type="submit" value="Iniciar Sesión">
+        </form>
+        <p>¿No tienes cuenta? <a href="registro_imc.html">Regístrate aquí</a></p>
+    </div>
+</body>
+</html>
